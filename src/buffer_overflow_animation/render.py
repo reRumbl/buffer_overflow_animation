@@ -1,18 +1,19 @@
 import argparse
-import os
 import subprocess
 import sys
+from pathlib import Path
 
 
 def main():
     parser = argparse.ArgumentParser(
         description="Универсальный скрипт для рендера анимаций Manim"
     )
+    default_animation = str(Path(__file__).resolve().parent / "animation.py")
     parser.add_argument(
         "file",
         nargs="?",
-        default="animation.py",
-        help="Путь к файлу сценария (по умолчанию: animation.py)",
+        default=default_animation,
+        help="Путь к файлу сценария",
     )
     parser.add_argument(
         "scene",
@@ -107,4 +108,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    

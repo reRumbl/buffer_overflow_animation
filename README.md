@@ -5,11 +5,13 @@
 ## Что показывает анимация
 
 ### Часть 1: Нормальная работа
+
 - Функция `vulnerable()` с буфером `char buf[8]`
 - Корректный ввод `"AAAA"` (4 байта) — помещается в буфер
 - Адрес возврата (`Return Address`) остается нетронутым → возврат в `main()`
 
 ### Часть 2: Эксплойт (переполнение)
+
 - Ввод 24 байта: `"AAAAAAAAAAAAAAAA"` + адрес `malware_shell` (`0x401196`)
 - Перезапись `Saved RBP` и `Return Address` в стеке
 - При `return` управление прыгает в `malware_shell()` вместо `main()`
@@ -30,6 +32,7 @@ pip install -e .
 ## Запуск
 
 ### Быстрый старт (через скрипт)
+
 ```bash
 # Низкое качество (480p) — для тестов
 python -m buffer_overflow_animation.render -l
@@ -51,6 +54,7 @@ python -m buffer_overflow_animation.render -k
 ```
 
 ### Прямой запуск через Manim
+
 ```bash
 # Низкое качество
 manim -ql animation.py BufferOverflowScene
@@ -61,7 +65,7 @@ manim -pqh animation.py BufferOverflowScene
 
 ## Структура проекта
 
-```
+```text
 buffer_overflow_animation/
 ├── src/
 │   └── buffer_overflow_animation/
@@ -78,14 +82,14 @@ buffer_overflow_animation/
 ## Требования
 
 - Python 3.12+
-- [Manim](https://www.manim.community/) 0.22.x
+- [Manim](<https://www.manim.community/>) 0.22.x
 - FFmpeg (для рендеринга видео)
 - LaTeX (опционально, для формул)
 
 ## Настройка качества
 
 | Флаг | Качество | Разрешение | FPS | Назначение |
-|------|----------|------------|-----|------------|
+| --- | --- | --- | --- | --- |
 | `-ql` | Low | 854×480 | 15 | Быстрые тесты |
 | `-qm` | Medium | 1280×720 | 30 | Предпросмотр |
 | `-qh` | High | 1920×1080 | 60 | Продакшн (по умолчанию) |
@@ -94,3 +98,7 @@ buffer_overflow_animation/
 ## Лицензия
 
 MIT License — свободное использование в образовательных целях.
+
+## Автор
+
+**Igor Balashov** — <igor2233balashov@gmail.com>

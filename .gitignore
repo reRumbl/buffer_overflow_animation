@@ -42,6 +42,7 @@ poetry.lock
 Thumbs.db
 
 # Manim / Media output
+media
 media/videos/
 media/images/
 media/texts/
@@ -69,3 +70,4 @@ dmypy.json
 .env
 .env.local
 .env.*.local
+*.zed
