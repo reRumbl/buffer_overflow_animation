@@ -26,7 +26,7 @@
 
 ```bash
 # Клонирование
-git clone https://github.com/<your-username>/buffer-overflow-animation.git
+git clone https://github.com/reRumbl/buffer_overflow_animation.git
 cd buffer-overflow-animation
 
 # Виртуальное окружение + зависимости
